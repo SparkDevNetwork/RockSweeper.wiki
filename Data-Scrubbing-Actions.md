@@ -36,6 +36,8 @@ This action requires you to have a developer account with [here.com](https://dev
 
 A large database can easily have over 100,000 geo-coded addresses. Since you only get 250,000 free lookups per month, you may only get one or two runs a month before having to wait. The `here.com` website will show how many lookups you have performed, but it takes about 24 hours for it to update.
 
+If your data is not going to a third party, consider using the `Shuffle Location Addresses` action instead.
+
 # Generate Random Logins
 
 Replaces all login usernames with "random" usernames in the format of `fakeuser####`. Remember, this replaces **all** usernames. So the username you normally use to login to Rock will be changed as well.
@@ -87,3 +89,15 @@ This is another wild west. We simply clear the custom data form each table (`Com
 # Scrub Workflow Log
 
 The Workflow Log can often times include sensitive data. For example, when you set an attribute value it is logged (assuming you have logging turned on). This action attempts to scrub those messages and replace the actual action message with `HIDDEN`.
+
+# Shuffle Location Addresses
+
+This is similar to the `Generate Random Location Addresses` but is less stressful on the server. This method also does not require access to a `developer.here.com` account. Processing happens by dividing the locations into 3 different batches:
+
+* Address Locations that are not geo-coded.
+* Address Locations that _are_ geo-coded and within a 35-mile radius of the address of your church - specifically, the `OrganizationAddress` global attribute. This will fail miserably if that address is not geocoded.
+* Address Locations that _are_ geo-coded, but _outside_ the 35-mile radius.
+
+Each batch of locations has their location data randomized. Lets say you have 5 addresses in the batch. We make a list of all those id numbers (1, 2, 3, 4, 5). Then we take the first location record (number 1) and pick a random Id number from that list (it comes up 4). We then update record 4 in the database with the information from record 1. Then we remove 4 from the id number list and process the next record. So location record number 2, we pick a random number from the remaining id numbers (1, 2, 3, 5). And so on.
+
+This means all the original address _data_ is still in the database, but the people are no longer associated with the same addresses. This coupled with the random names action should give you a sufficient safety net for a development server.
