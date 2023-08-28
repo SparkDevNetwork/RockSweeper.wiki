@@ -11,3 +11,11 @@ Modifies any Pages and Sites you have configured in Rock to turn **off** the Req
 # Disable Rock Jobs
 
 You have a lot of automated jobs that Rock performs for you. That is a good thing. Except when it starts performing those on your sandbox! This action will disable all Rock Jobs except the `Job Pulse` job - which doesn't really do anything except make sure Rock is still running. Keep in mind, lots of jobs do things you may not want them to do. Even the `Process Workflows` job might do some stuff (such as maybe API calls via Lava) that you don't want them doing.
+
+# Reset Google API Keys
+
+Rock has a few Google API keys stored in it's configuration. This action should clear out those API keys so that Rock can no longer contact google and consume credits.
+
+# Sanitize Application Roots
+
+Replaces your `InternalApplicationRoot` global attribute with `http://rock.example.org` and `PublicApplicationRoot` with `http://www.example.org`.
