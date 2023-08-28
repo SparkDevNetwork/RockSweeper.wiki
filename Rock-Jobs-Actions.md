@@ -1,3 +1,0 @@
-# Disable Rock Jobs
-
-You have a lot of automated jobs that Rock performs for you. That is a good thing. Except when it starts performing those on your sandbox! This action will disable all Rock Jobs except the `Job Pulse` job - which doesn't really do anything except make sure Rock is still running. Keep in mind, lots of jobs do things you may not want them to do. Even the `Process Workflows` job might do some stuff (such as maybe API calls via Lava) that you don't want them doing.
