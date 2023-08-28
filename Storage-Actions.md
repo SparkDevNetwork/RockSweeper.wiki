@@ -1,3 +1,9 @@
+# Convert Binary Files to Database Placeholders
+
+This action converts (without touching the original files) all BinaryFile objects to be stored in the database. While it is doing that it also replaces the content with placeholder data. Again, without modifying the original production files.
+
+Images get replaced with properly sized placeholder images. Documents get replaced with either placeholder documents if a known file type, otherwise an empty file.
+
 # Move Binary Files Into Database
 
 You have various Storage Providers available to you in Rock. Some store in the database, some store the files on disk, some store them in the cloud. This action moves all those "non-database" stored files into the SQL database. So why, why why would we ever bloat the database by moving everything into the database? Well, a couple reasons.
