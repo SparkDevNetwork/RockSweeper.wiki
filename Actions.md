@@ -3,7 +3,6 @@ RockSweeper breaks up it's tasks into small actions. Each action is a (for the m
 Additionally, each action is associated with a general category. You can browse through the various actions by checking out the category pages.
 
 * [[General Actions]]
-* [[Rock Jobs Actions]]
 * [[Storage Actions]]
-* [[System Settings Actions]]
+* [[Service Provider Actions]]
 * [[Data Scrubbing Actions]]
