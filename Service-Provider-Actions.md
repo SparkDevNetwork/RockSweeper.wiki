@@ -1,10 +1,18 @@
 # Address Verification (Disable)
 
-This will turn off all location validation services in Rock. Once a Location Service has been disabled it will not be used for further validations. This will prevent you from validating addresses on your sandbox instance.
+This will turn off all address verification services in Rock. Once a Location Service has been disabled it will not be used for further validations. This will prevent you from validating addresses on your sandbox instance.
 
 # Address Verification (Reset)
 
-Clears any configuration related to Location Services and resets them to default values.
+Clears any configuration related to address verification services and resets them to default values.
+
+# AI (Disable)
+
+This will turn off all AI services in Rock, such as OpenAI.
+
+# AI (Reset)
+
+Clears any configuration related to AI services and resets them to default values.
 
 # Authentication (Disable)
 
