@@ -22,6 +22,20 @@ The `BackgroundCheck` table can sometimes contain sensitive data in the form of 
 
 Cleans up all benevolence requests by replacing any government Id values with generated values (`GEN#####`). Any Request Text and Response Summary is replaced with Lorem Ipsum content.
 
+# Communications
+
+Replaces the subject and message content associated with sent communications with lorem ipsum text. This includes the content that would be sent for SMS messages and push notifications.
+
+Also replaces the response messages from people outside of Rock with lorem ipsum text.
+
+# Connection Requests
+
+All connection opportunities get their name, public name and description replaced with lorem ipsum text.
+
+All connection requests get their comments replaced with lorem ipsum text.
+
+All connection request activities (those notes you add) get the note text replaced with lorem ipsum text.
+
 # Content Channel Items
 
 This is a hard one, but basically what we attempt to do is replace every non-HTML word with lorem ipsum words instead. So if the original `Content` for the item was `<p>Some sensitive data</p>` you would end up with `<p>Lorem ipsum negal</p>` - hopefully. It's hard to be sure this one catches everything because content channel items are used for everything and there is really no telling what data is actually in here.
@@ -44,6 +58,10 @@ The Exception Log in Rock can sometimes be rather massive. You probably don't ne
 
 Updates various `Financial...` tables to remove any identifying or sensitive information. These tables contain various bits of information like partial CC numbers, name on card, saved account information and more.
 
+# Group Names
+
+Many churches use the group leader name as the group name for small groups. This action will attempt to replace any person names from your database with new randomized names in the group name. For example, "Ted Decker's Small Group" might become "Frank Smith's Small Group".
+
 # History
 
 Attempts to sanitize the History data with `HIDDEN` values. This should catch nearly all history records and hide the original values. For example, after the scrub you should only see things like `Connection Status changed from HIDDEN to HIDDEN`.
@@ -51,6 +69,10 @@ Attempts to sanitize the History data with `HIDDEN` values. This should catch ne
 # Interactions
 
 This is another wild west. We simply clear the custom data form each table (`ComponentData`, `ChannelData`, and `InteractionData`). We also remove all session location data (geocoded details and IP addresses).
+
+# Interactive Experiences (Remove Data)
+
+All data related to interactive experiences is removed from the database.
 
 # Location Addresses (Generate)
 
@@ -84,6 +106,10 @@ This means all the original address _data_ is still in the database, but the peo
 
 Replaces all login usernames with "random" usernames in the format of `fakeuser####`. Remember, this replaces **all** usernames. So the username you normally use to login to Rock will be changed as well.
 
+# Media Element Data
+
+All the names and descriptions of accounts, folders and media items are replaced with lorem ipsum text. All file thumbnail images and file links are removed.
+
 # Names
 
 The database is searched for any person names. These names are replaced the generated fake data.
@@ -94,11 +120,23 @@ After the Person table has been processed, we then process benevolence requests,
 
 Finally there are a few additional tables that just have a generic "name" field that we scrub and always generate a random name for.
 
+# Notes
+
+All note text is replaced with lorem ipsum text.
+
+# Notification Messages
+
+All notification messages have their title and description replaced with lorem ipsum text.
+
 # Organization and Campuses
 
 Changes your global attribute values for `OrganizationName`, `OrganizationAbbreviation` and `OrganizationWebsite` to contain generated random data. Also changes the name of each campus to a random generated name.
 
 If the campus has a URL value, then it gets a new generated web address. If it has a Description then the Description is replaced with Lorem Ipsum data.
+
+# Person Alternate Identifiers
+
+Any persona alternate identifiers that are e-mail addresses get replaced with fake e-mail addresses. Other identifiers are replaced with random characters.
 
 # Person Tokens (Remove Data)
 
@@ -109,6 +147,14 @@ Person Tokens are what lets users login without their password, via the `rckipid
 Any Person phone numbers are replaced with completely random phone numbers - hopefully none that actually work. After the Person Phone Number table is scrubbed, we search any attribute values that contain phone numbers using regular expression matching. Finally any generic "phone number" columns in various Rock tables are scrubbed.
 
 The global attribute `OrganizationPhone` is also scrubbed.
+
+# Remote Authentication Sessions
+
+These hold information about the remote devices that authenticated to your server. This data is scrubbed to replace IP addresses with random IP addresses.
+
+# Web Farm Data
+
+Web Farm node names are replaced with lorem ipsum words. Log messages are replaced with lorem ipsum text.
 
 # Workflow Log
 
