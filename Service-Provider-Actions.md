@@ -14,6 +14,14 @@ This will turn off all AI services in Rock, such as OpenAI.
 
 Clears any configuration related to AI services and resets them to default values.
 
+# Asset Storage (Disable)
+
+Rock allows you to use a number of storage providers to store assets. Some of them are local to your system, others are remote (cloud based). This action will disable all asset storage providers except the `Database` and `Filesystem`.
+
+# Asset Storage (Reset)
+
+Clears any configuration related to asset storage service providers and resets them to default values.
+
 # Authentication (Disable)
 
 You may have your Rock instance configured to use non-local password authentication providers (such as Active Directory or others). This action will disable any non-local authentication providers, that is everything except `Database` and `PIN`. For example, this would disable Facebook login. Which might be useful to make sure that your sandbox server doesn't accidentally start talking to Facebook and possibly making changes.
