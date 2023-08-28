@@ -66,10 +66,6 @@ Clears any configuration related to Financial Gateways and resets them to defaul
 
 Does not clear the `Test Gateway` configuration.
 
-# Reset Google API Keys
-
-Rock has a few Google API keys stored in it's configuration. This action should clear out those API keys so that Rock can no longer contact google and consume credits.
-
 # Reset Location Services
 
 Clears any configuration related to Location Services and resets them to default values.
@@ -81,7 +77,3 @@ Clears any configuration related to Phone Systems and resets them to default val
 # Reset Signature Document Providers
 
 Clears any configuration related to Signature Document Providers and resets them to default values.
-
-# Sanitize Application Roots
-
-Replaces your `InternalApplicationRoot` global attribute with `http://rock.example.org` and `PublicApplicationRoot` with `http://www.example.org`.
