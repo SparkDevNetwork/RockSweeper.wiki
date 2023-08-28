@@ -1,10 +1,8 @@
-# Clear Exception Log
+# Configure For Localhost SMTP
 
-The Exception Log in Rock can sometimes be rather massive. You probably don't need all the exceptions that happened on production to be available for review on your sandbox. While you could go in and clear those out yourself, this lets you do it as part of the sweeping operation.
+When doing development, it is often useful to have e-mail delivery work to a testing SMTP server. For example, [smtp4dev](https://github.com/rnwood/smtp4dev) will accept e-mail delivery in but just hold onto it so you can view it later and see if the e-mail is correct. Sometimes your sandbox server might be configured the same way. This action re-configures the E-Mail delivery system to use the SMTP Transport and then configures the transport to use `localhost` as the host to deliver to.
 
-# Clear Person Tokens
-
-Person Tokens are what lets users login without their password, via the `rckipid` URL parameter. You probably don't need these on your sandbox, so this allows you to clear them out.
+This action can safely be used alongside the `Disable Communication Transports` and `Reset Communication Transports` actions as it will always run after they have run.
 
 # Disable SSL for Sites and Pages
 
