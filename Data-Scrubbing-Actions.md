@@ -105,3 +105,11 @@ This is similar to the `Generate Random Location Addresses` but is less stressfu
 Each batch of locations has their location data randomized. Lets say you have 5 addresses in the batch. We make a list of all those id numbers (1, 2, 3, 4, 5). Then we take the first location record (number 1) and pick a random Id number from that list (it comes up 4). We then update record 4 in the database with the information from record 1. Then we remove 4 from the id number list and process the next record. So location record number 2, we pick a random number from the remaining id numbers (1, 2, 3, 5). And so on.
 
 This means all the original address _data_ is still in the database, but the people are no longer associated with the same addresses. This coupled with the random names action should give you a sufficient safety net for a development server.
+
+# Exception Log (Remove Data)
+
+The Exception Log in Rock can sometimes be rather massive. You probably don't need all the exceptions that happened on production to be available for review on your sandbox. While you could go in and clear those out yourself, this lets you do it as part of the sweeping operation.
+
+# Person Tokens (Remove Data)
+
+Person Tokens are what lets users login without their password, via the `rckipid` URL parameter. You probably don't need these on your sandbox, so this allows you to clear them out.
