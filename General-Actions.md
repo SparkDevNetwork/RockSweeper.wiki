@@ -8,3 +8,6 @@ This action can safely be used alongside the `Disable Communication Transports` 
 
 Modifies any Pages and Sites you have configured in Rock to turn **off** the Require SSL flag. Normally, many pages on your production server will require SSL. This is a good thing. However, your sandbox or development server may not have a valid SSL certificate available. This can be especially problematic since one of these pages is the Login page, which would make it hard to login and disable this requirement yourself.
 
+# Disable Rock Jobs
+
+You have a lot of automated jobs that Rock performs for you. That is a good thing. Except when it starts performing those on your sandbox! This action will disable all Rock Jobs except the `Job Pulse` job - which doesn't really do anything except make sure Rock is still running. Keep in mind, lots of jobs do things you may not want them to do. Even the `Process Workflows` job might do some stuff (such as maybe API calls via Lava) that you don't want them doing.
